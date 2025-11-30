@@ -4,3 +4,5 @@ flask_wtf
 wtforms
 wtforms.validators
 datetime
+flask-login
+werkzeug
