@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <div class="container-fluid">
+    <h2>Delete Category</h2>
+    <div class="alert alert-warning">
+      Are you sure you want to delete the category "{{ category.name }}"?
+      {% if category.tasks %}
+        <br><strong>Warning:</strong> This category has {{ category.tasks|length }} associated task(s) and cannot be deleted.
+      {% endif %}
+    </div>
+    {% if not category.tasks %}
+      <form action="{{ url_for('delete_category', category_id=category.id) }}" method="post">
+        <button type="submit" class="btn btn-danger">Delete Category</button>
+        <a href="{{ url_for('categories') }}" class="btn btn-secondary">Cancel</a>
+      </form>
+    {% else %}
+      <a href="{{ url_for('categories') }}" class="btn btn-secondary">Back to Categories</a>
+    {% endif %}
+  </div>
+{% endblock %}

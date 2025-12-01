@@ -1,10 +1,32 @@
 {% extends "base.html" %}
 
 {% block main %}
+  <!-- 分类筛选下拉框 -->
+  <div class="mb-4">
+    <form method="get" action="{{ url_for('index') }}">
+      <div class="form-group">
+        <label for="category">Filter by Category:</label>
+        <select name="category" id="category" class="form-control" onchange="this.form.submit()">
+          <option value="0" {% if request.args.get('category') == '0' %}selected{% endif %}>All Categories</option>
+          {% for category in categories %}
+            <option value="{{ category.id }}" {% if request.args.get('category') == category.id|string %}selected{% endif %}>{{ category.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </form>
+  </div>
+
   {% for task in tasks %}
     <div class="card">
       <div class="card-body">
-        <h3>{{ task.title }}</h3>
+        <div class="d-flex justify-content-between align-items-center">
+          <h3>{{ task.title }}</h3>
+          {% if task.category %}
+            <span class="badge badge-primary">{{ task.category.name }}</span>
+          {% else %}
+            <span class="badge badge-secondary">No Category</span>
+          {% endif %}
+        </div>
         <p>Added on:  {{ task.date }}</p>
         <hr>
         <p>Description: {{task.desc}} </p>

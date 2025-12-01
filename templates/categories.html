@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2>Category Management</h2>
+      <a href="{{ url_for('add_category') }}" class="btn btn-primary">Add New Category</a>
+    </div>
+
+    {% if categories %}
+      <div class="row">
+        {% for category in categories %}
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">{{ category.name }}</h5>
+                <p class="card-text">{{ category.tasks|length }} task(s)</p>
+                <a href="{{ url_for('edit_category', category_id=category.id) }}" class="btn btn-primary btn-sm">Edit</a>
+                <a href="{{ url_for('delete_category', category_id=category.id) }}" class="btn btn-danger btn-sm">Delete</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info">
+        No categories found. Click "Add New Category" to create one.
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
