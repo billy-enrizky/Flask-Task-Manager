@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block main %}
+  <div class="card">
+    <div class="card-body">
+      <h2>{{ task.title }}</h2>
+      <p>Added on: {{ task.date }}</p>
+      <hr>
+      <p>Description: {{ task.desc }}</p>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Tasks</a>
+      <a href="{{ url_for('edit', task_id=task.id) }}" class="btn btn-primary">Edit Task</a>
+      <a href="{{ url_for('delete', task_id=task.id) }}" class="btn btn-danger">Delete Task</a>
+    </div>
+  </div>
+
+  <br>
+
+  <div class="card">
+    <div class="card-body">
+      <h3>Add a Comment</h3>
+      <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+          {{ form.content.label(class="form-control-label") }}
+          {{ form.content(class="form-control", rows=3) }}
+          {% for error in form.content.errors %}
+            <small class="text-danger">{{ error }}</small>
+          {% endfor %}
+        </div>
+        <div class="form-group">
+          {{ form.submit(class="btn btn-primary") }}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <br>
+
+  {% if comments %}
+    <div class="card">
+      <div class="card-body">
+        <h3>Comments ({{ comments|length }})</h3>
+        <hr>
+        {% for comment in comments %}
+          <div class="card mb-3">
+            <div class="card-body">
+              <p class="card-text">{{ comment.content }}</p>
+              <p class="card-text"><small class="text-muted">Added on: {{ comment.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</small></p>
+              <form method="POST" action="{{ url_for('delete_comment', comment_id=comment.id) }}" onsubmit="return confirm('Are you sure you want to delete this comment?')">
+                <button type="submit" class="btn btn-sm btn-danger">Delete Comment</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <div class="card-body">
+        <p class="text-muted">No comments yet. Be the first to add a comment!</p>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
